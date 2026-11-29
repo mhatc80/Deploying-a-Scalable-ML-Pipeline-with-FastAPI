@@ -1,28 +1,42 @@
-import pytest
 # TODO: add necessary import
+from ml.data import apply_label
+from sklearn.ensemble import RandomForestClassifier
+from ml.model import train_model
+from ml.model import compute_model_metrics
+
 
 # TODO: implement the first test. Change the function name and input as needed
-def test_one():
+def test_apply_labels():
     """
-    # add description for the first test
+    The purpose of this test is to assess whether the apply_label function assigns labels correctly
     """
-    # Your code here
-    pass
+    assert apply_label([1]) == ">50K"
+    assert apply_label([0]) == "<=50K"
 
 
 # TODO: implement the second test. Change the function name and input as needed
-def test_two():
+def test_train_model():
     """
-    # add description for the second test
+    The purpose of this test is to assess whether the model uses the correct classification algorithm
     """
-    # Your code here
-    pass
+    X_train = [[1, 2], [3, 4]]
+    y_train = [0, 1]
+
+    model = train_model(X_train, y_train)
+
+    assert isinstance(model, RandomForestClassifier)
 
 
 # TODO: implement the third test. Change the function name and input as needed
-def test_three():
+def test_compute_model_metrics():
     """
-    # add description for the third test
+    The purpose of this test is to assess whether the compute_model_metrics function returns the expected performance metrics.
     """
-    # Your code here
-    pass
+    y = [0, 0, 1, 1]
+    preds = [0, 0, 1, 1]
+
+    precision, recall, fbeta = compute_model_metrics(y, preds)
+
+    assert precision == 1.0
+    assert recall == 1.0
+    assert fbeta == 1.0
